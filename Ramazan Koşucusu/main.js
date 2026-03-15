@@ -703,6 +703,18 @@ function startGame(selectedMode) {
     gameState.mode = selectedMode;
     applyModeLighting(selectedMode);
 
+    // Set selected music and collision sound
+    const selectedMusic = document.getElementById('music-select').value;
+    bgMusic.src = selectedMusic;
+    
+    const dieSound = document.getElementById('ah-sound');
+    if (selectedMusic === 'Manifest Manifest.mp3') {
+        dieSound.src = 'Manifest-auv.mp3';
+    } else {
+        // Default collision sound
+        dieSound.src = 'ah.mp3';
+    }
+
     startScreen.classList.add('hidden');
 
     // resetGame handles everything: positions, chunks, score, and music
@@ -715,7 +727,12 @@ function resetGame() {
     gameState.isGameOver = false;
 
     // Restart bg music smoothly
-    bgMusic.currentTime = 0;
+    const selectedMusic = document.getElementById('music-select').value;
+    if (selectedMusic === 'Oğuzhan Koç Ayy.mp3') {
+        bgMusic.currentTime = 1.0;
+    } else {
+        bgMusic.currentTime = 0;
+    }
     bgMusic.play().catch((err) => console.log('Music start blocked by browser:', err));
 
     gameState.speed = CONSTANTS.baseSpeed;

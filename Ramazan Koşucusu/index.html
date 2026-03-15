@@ -28,6 +28,14 @@
             <p>[AŞAĞI] veya [S] tuşuyla iplerin altından Eğilerek Geç!</p>
             
             <div class="audio-controls">
+                <span>🎵 Müzik:</span>
+                <select id="music-select" style="padding: 5px; font-size: 14px; background: rgba(0,0,0,0.5); color: white; border: 1px solid #ffcc00; border-radius: 5px;">
+                    <option value="Oğuzhan Koç Ayy.mp3">Oğuzhan Koç-Ay Ben Hala Rüyada</option>
+                    <option value="Manifest Manifest.mp3">Manifest-Manifest</option>
+                </select>
+            </div>
+            
+            <div class="audio-controls">
                 <span>🎵 Müzik Sesi:</span>
                 <input type="range" id="volume-slider" min="0" max="100" value="50">
             </div>
@@ -38,7 +46,7 @@
             </div>
         </div>
         <div id="game-over-screen" class="overlay hidden">
-            <h1>Yakalandın!</h1>
+            <h1>ŞANSSIZLIK!</h1>
             <p id="final-score">Skor: 0</p>
             <div class="mode-selection">
                 <button id="restart-btn">Tekrar Dene</button>
